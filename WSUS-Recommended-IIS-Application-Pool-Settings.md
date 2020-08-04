@@ -1,5 +1,9 @@
 # WSUS IIS Configuration Settings
 
+[IIS WSUS Application Pool Configuration](#IIS-WSUS-Application-Pool-Configuration)
+[WSUS Administration Client Web Services Config](#WSUS-Administration-Client-Web-Services-Config)
+[References][#References)
+
 ## IIS WSUS Application Pool Configuration
 
 **Location**
@@ -17,13 +21,17 @@
 When a Windows client computer connects to the WSUS server, they initiate a IIS session using the WsusPool application pool. This often can exceed the default maximum memory limits, which causes the application pool to restart, making the client to repeatedly try and fail to report its update status to WSUS.
 
 **Location**
+
 ```
 <system.applicationHost>
   <add name="WsusPool">
-    <applicationPools><periodicRestart privateMemory="0" />
+    <applicationPools>
+      <periodicRestart privateMemory="0" />
 ```
 
-**Recommended Value**: 0
+**Recommended Value**
+
+0
 
 ### RecyclingMemory
 
@@ -41,14 +49,19 @@ When a Windows client computer connects to the WSUS server, it initiates an IIS 
         <periodicRestart memory="0" />
 ```
 
+**Recommended Value**
+
+0
+
 ### Queue Length
 
 **Description**
-`Maximum number of requests that HTTP.sys will queue for the application pool. When the queue is full, new requests receive a 503 "Service Unavailable" response.`
 
+`Maximum number of requests that HTTP.sys will queue for the application pool. When the queue is full, new requests receive a 503 "Service Unavailable" response.`
 
 **Explanation**
 
+Increases the maximum number of requests available to the WSUS application pool to prevent the client computer from receiving 503 errors when processing updates.
 
 **Location**
 ```
@@ -56,11 +69,14 @@ When a Windows client computer connects to the WSUS server, it initiates an IIS 
   <add name="WsusPool" queueLength="25000">
 ```
 
-**Recommended Value**: 25000
+**Recommended Value**
+
+25000
 
 ### Rapid-Fail Protection: "Service Unavailable" Response
 
 **Description**
+
 `If set to HttpLevel and the application pool is stopped, HTTP.sys will return an HTTP 503 error. If set to TcpLevel, HTTP.sys will reset the connection.`
 
 **Explanation**
@@ -75,24 +91,30 @@ Helps to prevent "Error: Unexpected Error - Reset Server Node" error from WSUS r
       <failure loadBalancerCapabilities="TcpLevel">
 ```
 
-**Recommended Value**: TcpLevel
+**Recommended Value**
+
+TcpLevel
 
 ### Limit Interval (minutes)
 
 **Description**
+
 `Specifies the reset period (in minutes) for CPU monitoring and throttling limits on the application pool.
 When the number of minutes elapsed since the last process accounting reset equals the number specified by 
 this property, IIS will reset the CPU timers for both the logging and limit intervals. Setting the value 
 of this property to 0 disables CPU monitoring.`
 
-**Explanation**
-
 **Location**
 ```
-
+<system.applicationHost>
+  <applicationPools>
+    <add name="WsusPool">
+      <cpu resetInterval="00:15:00" />
 ```
 
-**Recommended Value**: 15
+**Recommended Value**
+
+15
 
 ## WSUS Administration Client Web Services Config
 **Location**
@@ -101,14 +123,6 @@ C:\Program Files\Update Services\WebServices\ClientWebServices\Web.config
 ```
 
 ### Execution Time-out (seconds)
-**Location**
-
-```
-<configuration>
-  <system.web>
-    <httpRuntime executionTimeout="7200" />
-```
-
 **Overview**
 
 `Specifies the maximum number of seconds that a request is allowed to execute before being automatically shut down by ASP.NET.`
@@ -117,7 +131,27 @@ C:\Program Files\Update Services\WebServices\ClientWebServices\Web.config
 
 When client machines iterate updates, they can take an exceptionally long time, especially when first reporting to a WSUS server. This prevents timeouts and repeated failed attempts.
 
+**Location**
+
+```
+<configuration>
+  <system.web>
+    <httpRuntime executionTimeout="7200" />
+```
+
+**Recommended Value**
+
+7200
+
 ### Maximum Request Length (KB)
+
+**Overview**
+
+`Specifies the limit for the input stream buffering threshold, in KB. This limit can be used to prevent denial of service attacks that are caused, for example, by users posting large files to the server.`
+
+**Explanation**
+
+Clients often exceeded the default maximum stream buffer threshold, causing the connection to fail.
 
 **Location**
 
@@ -127,13 +161,9 @@ When client machines iterate updates, they can take an exceptionally long time, 
     <httpRuntime maxRequestLength="204800 />
 ```
 
-**Overview**
+**Recommended Value**
 
-`Specifies the limit for the input stream buffering threshold, in KB. This limit can be used to prevent denial of service attacks that are caused, for example, by users posting large files to the server.`
-
-**Explanation**
-
-Clients often exceeded the default maximum stream buffer threshold, causing the connection to fail.
+204800
 	
 # References
 
