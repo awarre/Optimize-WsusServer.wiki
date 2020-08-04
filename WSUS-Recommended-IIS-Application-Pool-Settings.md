@@ -1,7 +1,6 @@
 # WSUS IIS Configuration Settings
 
 ## IIS WSUS Application Pool Configuration
-[Introduction to ApplicationHost.config](https://docs.microsoft.com/en-us/iis/get-started/planning-your-iis-architecture/introduction-to-applicationhostconfig)
 
 **Location**
 
@@ -36,8 +35,10 @@ When a Windows client computer connects to the WSUS server, it initiates an IIS 
 **Location**
 ```
 <system.applicationHost>
-  <add name="WsusPool">
-    <applicationPools><periodicRestart memory="0" />
+  <applicationPools>
+    <add name="WsusPool">
+      <recycling>
+        <periodicRestart memory="0" />
 ```
 
 ### Queue Length
@@ -51,7 +52,8 @@ When a Windows client computer connects to the WSUS server, it initiates an IIS 
 
 **Location**
 ```
-
+<system.applicationHost>
+  <add name="WsusPool" queueLength="25000">
 ```
 
 **Recommended Value**: 25000
@@ -63,10 +65,14 @@ When a Windows client computer connects to the WSUS server, it initiates an IIS 
 
 **Explanation**
 
+Helps to prevent "Error: Unexpected Error - Reset Server Node" error from WSUS related IIS worker processes crashing.
 
 **Location**
 ```
-
+<system.applicationHost>
+  <applicationPools>
+    <add name="WsusPool">
+      <failure loadBalancerCapabilities="TcpLevel">
 ```
 
 **Recommended Value**: TcpLevel
@@ -88,7 +94,6 @@ of this property to 0 disables CPU monitoring.`
 
 **Recommended Value**: 15
 
-
 ## WSUS Administration Client Web Services Config
 **Location**
 ```
@@ -96,18 +101,7 @@ C:\Program Files\Update Services\WebServices\ClientWebServices\Web.config
 ```
 
 ### Execution Time-out (seconds)
-
-https://docs.microsoft.com/en-us/dotnet/api/system.web.configuration.httpruntimesection.executiontimeout?view=netframework-4.8
-
-```
-<configuration>
-  <system.web>
-    <httpRuntime executionTimeout="7200" />
-```
-
-### Maximum Request Length (seconds)
-
-https://docs.microsoft.com/en-us/dotnet/api/system.web.configuration.httpruntimesection.executiontimeout?view=netframework-4.8
+**Location**
 
 ```
 <configuration>
@@ -115,13 +109,35 @@ https://docs.microsoft.com/en-us/dotnet/api/system.web.configuration.httpruntime
     <httpRuntime executionTimeout="7200" />
 ```
 
-maxRequestLength="204800
+**Overview**
 
-    ClientMaxRequestLength   = 204800
-    ClientExecutionTimeout   = 7200
-	
-	
+`Specifies the maximum number of seconds that a request is allowed to execute before being automatically shut down by ASP.NET.`
+
+**Explanation**
+
+When client machines iterate updates, they can take an exceptionally long time, especially when first reporting to a WSUS server. This prevents timeouts and repeated failed attempts.
+
+### Maximum Request Length (KB)
+
+**Location**
+
+```
+<configuration>
+  <system.web>
+    <httpRuntime maxRequestLength="204800 />
+```
+
+**Overview**
+
+`Specifies the limit for the input stream buffering threshold, in KB. This limit can be used to prevent denial of service attacks that are caused, for example, by users posting large files to the server.`
+
+**Explanation**
+
+Clients often exceeded the default maximum stream buffer threshold, causing the connection to fail.
 	
 # References
 
-[https://docs.microsoft.com/en-us/sharepoint/technical-reference/application-pools-recycle-when-memory-limits-are-exceeded](Application pools recycle when memory limits are exceeded (SharePoint Server))
+[Introduction to ApplicationHost.config](https://docs.microsoft.com/en-us/iis/get-started/planning-your-iis-architecture/introduction-to-applicationhostconfig)
+[Application pools recycle when memory limits are exceeded (SharePoint Server)](https://docs.microsoft.com/en-us/sharepoint/technical-reference/application-pools-recycle-when-memory-limits-are-exceeded)
+[Default Limits for Web Sites <limits>](https://docs.microsoft.com/en-us/iis/configuration/system.applicationHost/sites/siteDefaults/limits#005)
+[httpRuntime Element (ASP.NET Settings Schema)](https://docs.microsoft.com/en-us/previous-versions/dotnet/netframework-4.0/e1f13641(v=vs.100)?redirectedfrom=MSDN#Anchor_0)
