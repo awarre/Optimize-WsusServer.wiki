@@ -8,7 +8,7 @@
 
 ## IIS WSUS Application Pool Configuration
 
-**Location**
+**Configuration File Location**
 
 `%windir%\system32\inetsrv\config\applicationHost.config`
 
@@ -119,7 +119,7 @@ of this property to 0 disables CPU monitoring.`
 15
 
 ## WSUS Administration Client Web Services Config
-**Location**
+**Configuration File Location**
 ```
 C:\Program Files\Update Services\WebServices\ClientWebServices\Web.config
 ```
@@ -170,6 +170,9 @@ Clients often exceeded the default maximum stream buffer threshold, causing the 
 # References
 
 [Introduction to ApplicationHost.config](https://docs.microsoft.com/en-us/iis/get-started/planning-your-iis-architecture/introduction-to-applicationhostconfig)
+
 [Application pools recycle when memory limits are exceeded (SharePoint Server)](https://docs.microsoft.com/en-us/sharepoint/technical-reference/application-pools-recycle-when-memory-limits-are-exceeded)
+
 [Default Limits for Web Sites <limits>](https://docs.microsoft.com/en-us/iis/configuration/system.applicationHost/sites/siteDefaults/limits#005)
+
 [httpRuntime Element (ASP.NET Settings Schema)](https://docs.microsoft.com/en-us/previous-versions/dotnet/netframework-4.0/e1f13641(v=vs.100)?redirectedfrom=MSDN#Anchor_0)
