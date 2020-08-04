@@ -1,8 +1,10 @@
 # WSUS IIS Configuration Settings
 
-[IIS WSUS Application Pool Configuration](#IIS-WSUS-Application-Pool-Configuration)
-[WSUS Administration Client Web Services Config](#WSUS-Administration-Client-Web-Services-Config)
-[References][#References)
+* [IIS WSUS Application Pool Configuration](#IIS-WSUS-Application-Pool-Configuration)
+
+* [WSUS Administration Client Web Services Config](#WSUS-Administration-Client-Web-Services-Config)
+
+* [References](#References)
 
 ## IIS WSUS Application Pool Configuration
 
