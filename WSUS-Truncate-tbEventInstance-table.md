@@ -13,7 +13,7 @@ The size of this log can eventually cause a number of database errors including:
 This will cause Windows clients to be unable to update, WSUS server to be unable to synchronize, and the WSUS graphical interface to lockup or timeout.
 
 # Resolution
-This table can be safely truncated to restore functionality to WSUS.
+The tbEventInstance table in the SUSDB database can be safely truncated to restore functionality to WSUS.
 
     truncate table tbEventInstance
 
