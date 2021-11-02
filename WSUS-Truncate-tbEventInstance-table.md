@@ -18,5 +18,5 @@ This table can be safely truncated to restore functionality to WSUS.
 ```truncate table tbEventInstance```
 
 # References
-[Client computers do not report back to the Windows Software Update Services (WSUS) server](https://support.microsoft.com/en-us/topic/client-computers-do-not-report-back-to-the-windows-software-update-services-wsus-server-16a2656d-7645-3a02-3e82-1349eb74f6b2)
-[clean wsus events in SUSDB](https://docs.microsoft.com/en-us/answers/questions/238337/clean-wsus-events-in-susdb.html) - RitaHu-MSFT ACCEPTED ANSWER
+* [Client computers do not report back to the Windows Software Update Services (WSUS) server](https://support.microsoft.com/en-us/topic/client-computers-do-not-report-back-to-the-windows-software-update-services-wsus-server-16a2656d-7645-3a02-3e82-1349eb74f6b2)
+* [clean wsus events in SUSDB](https://docs.microsoft.com/en-us/answers/questions/238337/clean-wsus-events-in-susdb.html) - RitaHu-MSFT ACCEPTED ANSWER
